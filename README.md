@@ -28,7 +28,7 @@ Meu painel pessoal, num lugar só: agenda, hábitos, treino, metas do ano, mapas
 Só no navegador de quem usa. Não existe servidor nem conta, e nada do que a pessoa escreve vem para este repositório.
 
 - O computador e o celular não se juntam sozinhos. Para levar de um para o outro: tela **Eu**, **Baixar uma cópia**, e no outro aparelho **Carregar uma cópia**.
-- **Senha (opcional):** na tela **Eu**, em **Criar uma senha**. Com ela, os dados ficam criptografados e o painel pede a senha ao abrir. A cópia baixada também sai trancada.
+- **Senha (opcional):** na tela **Eu**, em **Criar uma senha**. Com ela, os dados ficam criptografados e o painel pede a senha ao abrir. O olho ao lado do campo mostra e esconde o que foi digitado. A cópia baixada também sai trancada.
 - Se esquecer a senha, não existe como recuperar.
 - Limpar os dados do navegador apaga o painel. Baixe uma cópia de vez em quando.
 

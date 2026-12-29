@@ -1,12 +1,18 @@
 /* Tela de senha e o cartão "Senha do painel". */
 import { $, h, ic, S, aviso, janela, confirmar } from './base.js'
 import { cartao } from './hoje.js'
-const campo = (id, nome, auto) => { const i = h('input', { id, type: 'password', autocomplete: auto, maxLength: 200, spellcheck: false }); return [h('label.campo', {}, nome, i), i] }
-const mostra = (...is) => { const b = h('button.bt', { 'aria-pressed': 'false', onclick() { const v = is[0].type === 'password'; for (const i of is) i.type = v ? 'text' : 'password'; b.setAttribute('aria-pressed', String(v)); b.textContent = v ? 'Esconder' : 'Mostrar o que digitei' } }, 'Mostrar o que digitei'); return b }
+/* campo de senha com o olho: um toque mostra, outro esconde. Ao enviar, esconde sozinho */
+const campo = (id, nome, auto) => {
+  const i = h('input', { id, type: 'password', autocomplete: auto, autocapitalize: 'off', maxLength: 200, spellcheck: false })
+  const olho = h('button.olho', { onclick() { vai(i.type === 'password'); i.focus() } })
+  const vai = ver => { const p = i.selectionStart; i.type = ver ? 'text' : 'password'; olho.setAttribute('aria-label', ver ? 'Esconder a senha' : 'Mostrar a senha'); olho.title = ver ? 'Esconder' : 'Mostrar'; olho.setAttribute('aria-pressed', String(ver)); olho.replaceChildren(ic(ver ? 'olho_nao' : 'olho')); if (p != null) requestAnimationFrame(() => { try { i.setSelectionRange(p, p) } catch {} }) }
+  olho.addEventListener('pointerdown', e => e.preventDefault()); vai(false); i.esconder = () => vai(false)
+  return [h('div.campo', {}, h('label', { htmlFor: id }, nome), h('div.senha', {}, i, olho)), i]
+}
 /* formulário comum: trava o botão enquanto a chave é calculada e mostra o erro embaixo */
 function formulario(campos, botao, fazer, extra) {
   const er = h('p.erro', { role: 'alert', hidden: true }), b = h('button.bt.forte', { type: 'submit' }, botao); let ocupado = false
-  const f = h('form.form', { onsubmit: async e => { e.preventDefault(); if (ocupado) return; ocupado = b.disabled = true; b.textContent = 'Só um instante'; er.hidden = true; let m; try { m = await fazer() } catch { m = 'Não deu certo. Tente de novo.' } ocupado = b.disabled = false; b.textContent = botao; if (m) { er.textContent = m; er.hidden = false; campos[0][1].focus(); campos[0][1].select() } } }, campos.map(c => c[0]), er, h('div.linha', { style: { 'justify-content': 'space-between' } }, mostra(...campos.map(c => c[1])), b), extra)
+  const f = h('form.form', { onsubmit: async e => { e.preventDefault(); if (ocupado) return; ocupado = b.disabled = true; for (const c of campos) c[1].esconder(); b.textContent = 'Só um instante'; er.hidden = true; let m; try { m = await fazer() } catch { m = 'Não deu certo. Tente de novo.' } ocupado = b.disabled = false; b.textContent = botao; if (m) { er.textContent = m; er.hidden = false; campos[0][1].focus(); campos[0][1].select() } } }, campos.map(c => c[0]), er, b, extra)
   return f
 }
 /* pede a senha antes de o painel existir na página */
