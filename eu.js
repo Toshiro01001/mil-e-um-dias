@@ -1,4 +1,6 @@
 /* Tela Eu: luz, metas do dia, hábitos, contadores e os dados da pessoa. */
+import { cSenha, abrirCopia } from './cofre.js'
+import { conferir } from './conferir.js'
 import { h, ic, S, cfg, mudaCfg, dia, hoje, soma, novoId, aviso, janela, confirmar, num, planosDe, hora, quando, DIAS, dt, LUZES } from './base.js'
 import { cartao, sinc, sequencia, segurar } from './hoje.js'
 import { AREAS } from './ano.js'
@@ -39,13 +41,13 @@ function cApp() {
   addEventListener('m1-instalar', () => c.up()); return c
 }
 function cDados() {
-  const arq = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const f = arq.files[0]; arq.value = ''; if (!f) return; try { const o = JSON.parse(await f.text()); if (o.app !== 'mil-e-um-dias') throw 0; if (S.modo !== 'real') S.comecar(o.dados.cfg || cfg()); const d = S.importar(o.dados); aviso('Cópia carregada', d) } catch { aviso('Esse arquivo não é uma cópia do Mil e Um Dias.') } } })
+  const arq = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const f = arq.files[0]; arq.value = ''; if (!f) return; try { const o = JSON.parse(await f.text()); if (o?.app !== 'mil-e-um-dias') throw 0; const dados = o.cofre ? await abrirCopia(o.cofre) : o.dados; if (o.cofre && !dados) return; if (!dados || typeof dados !== 'object' || Array.isArray(dados)) throw 0; if (S.modo !== 'real') S.comecar(conferir('cfg', dados.cfg) || cfg()); const d = S.importar(dados); aviso(d.fora ? `Cópia carregada. ${d.fora === 1 ? '1 item estragado ficou' : d.fora + ' itens estragados ficaram'} de fora.` : 'Cópia carregada', d) } catch { aviso('Esse arquivo não é uma cópia do Mil e Um Dias.') } } })
   const salva = h('button.bt', { hidden: true }, 'Baixar uma cópia'), st = h('p', { style: { color: 'var(--prata)', 'font-size': '15px' } })
-  window.claude?.use?.('downloads').then(d => { if (!d) return; salva.hidden = false; salva.onclick = () => d.save({ filename: `mil-e-um-dias-${hoje()}.json`, data: JSON.stringify({ app: 'mil-e-um-dias', dados: S.tudo() }, null, 1) }).then(() => aviso('Cópia baixada')).catch(() => {}) }).catch(() => {})
+  window.claude?.use?.('downloads').then(d => { if (!d) return; salva.hidden = false; salva.onclick = () => S.copia().then(t => d.save({ filename: `mil-e-um-dias-${hoje()}.json`, data: t })).then(() => aviso(S.temSenha ? 'Cópia baixada. Ela abre com a mesma senha.' : 'Cópia baixada')).catch(() => {}) }).catch(() => {})
   const copia = h('button.bt.forte', { async onclick() { const t = resumo(); try { await navigator.clipboard.writeText(t); aviso('Copiado. Cole numa conversa com o Claude.') } catch { const a = h('textarea', { value: t, readOnly: true, 'aria-label': 'Resumo', style: { height: '46vh' } }); janela('Copie o resumo', a); a.select() } } }, 'Copiar resumo para o Claude')
   const c = cartao('e-dad', 'notas', 'Meus dados', st, h('div.pilha', {}, copia, salva, h('button.bt', { onclick: () => arq.click() }, 'Carregar uma cópia'), h('button.bt', { onclick: () => confirmar('Apagar tudo?', 'Planos, tarefas, dias, metas, mapas e notas somem deste navegador. Baixe uma cópia antes se tiver dúvida.', 'Apagar tudo', () => { const d = S.lote(() => S.apagarTudo()); aviso('Tudo apagado', d) }) }, ic('lixo'), 'Apagar tudo'), arq))
-  c.up = () => { st.textContent = S.modo === 'exemplo' ? 'Isto é um exemplo. Nada daqui é guardado.' : S.estado === 'conta' || S.estado === 'salvando' ? 'Guardado na sua conta do Claude, numa parte que só você lê. Abre igual no celular e no computador.' : 'Guardado só neste navegador. Para levar a outro aparelho, baixe uma cópia aqui e carregue lá.' }
+  c.up = () => { st.textContent = S.modo === 'exemplo' ? 'Isto é um exemplo. Nada daqui é guardado.' : S.estado === 'conta' || S.estado === 'salvando' ? 'Guardado na sua conta do Claude, numa parte que só você lê. Abre igual no celular e no computador.' : (S.temSenha ? 'Guardado só neste navegador, trancado com a sua senha.' : 'Guardado só neste navegador.') + ' Para levar a outro aparelho, baixe uma cópia aqui e carregue lá.' }
   return c
 }
-export function montar(raiz) { ps = [cLuz(), cMetas(), cHab(), cSeq(), cAvisos(), cDados(), cApp()]; raiz.append(h('div.cab', {}, h('h1', {}, 'Eu'), h('p.frase', {}, 'Tudo aqui muda na hora, em todas as telas.')), h('div.g-eu', {}, ps)) }
+export function montar(raiz) { ps = [cLuz(), cMetas(), cHab(), cSeq(), cAvisos(), cDados(), cSenha(), cApp()]; raiz.append(h('div.cab', {}, h('h1', {}, 'Eu'), h('p.frase', {}, 'Tudo aqui muda na hora, em todas as telas.')), h('div.g-eu', {}, ps)) }
 export function up() { for (const p of ps) p.up() }

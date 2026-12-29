@@ -51,7 +51,7 @@ function cCabeca() {
   const ir = h('button.bt.forte', { onclick: organizar }, 'Organizar', ic('seta'))
   const linhas = () => tx.value.split('\n').map(l => l.trim()).filter(Boolean)
   const ver = () => {
-    try { sessionStorage.setItem('m1001-cab', tx.value) } catch {}
+    if (!S.temSenha) try { sessionStorage.setItem('m1001-cab', tx.value) } catch {}
     const rs = linhas().map(l => entender(l)); ir.disabled = !rs.length
     sinc(lidos, rs, (r, i) => i, () => h('span.lido', {}, h('b'), h('span')), (el, r) => { el.children[0].textContent = r.t; el.children[1].textContent = legenda(r) })
   }

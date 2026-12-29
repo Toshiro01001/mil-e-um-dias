@@ -4,8 +4,8 @@ import { $, h, ic, S, cfg, mudaCfg, hoje, soma, dt, hora, quando, itensDe, aviso
 import { cartao } from './hoje.js'
 import { avisosDe, anotar, abrirDia } from './agenda.js'
 const LS = 'm1001-avisos', st = (() => { try { return JSON.parse(localStorage.getItem(LS)) || {} } catch { return {} } })()
-st.foi ??= {}; st.soneca ??= []; st.desde ??= Date.now()
-const guarda = () => { try { localStorage.setItem(LS, JSON.stringify(st)) } catch {} }
+st.foi ??= {}; st.soneca ??= []; st.desde ??= Date.now(); for (const s of st.soneca) { delete s.nome; delete s.n }
+const guarda = () => { try { localStorage.setItem(LS, JSON.stringify({ ...st, soneca: st.soneca.map(({ nome, n, ...s }) => s) })) } catch {} }
 let desk = null, instalar = 'unavailable', perm = {}, ultTray = ''
 export const noApp = () => !!desk?.notification
 
@@ -22,7 +22,7 @@ const texto = a => `${a.nome}\n${a.i == null ? quando(a.d) : `${quando(a.d)}, ${
 function olha() {
   if (S.modo !== 'real' || !S.pronto && S.estado !== 'local') return
   const ag = Date.now(), v = avisosEntre(ag - 12 * 36e5, ag).filter(a => !st.foi[a.id] && a.t >= Math.max(st.desde, (a.ed || 0) - 6e4))
-  for (const s of st.soneca.filter(s => s.t <= ag)) { const p = S.get(s.k); if (p && !(typeof p.f === 'string') && !p.f?.[s.d]) v.push(s) }
+  for (const s of st.soneca.filter(s => s.t <= ag)) { const p = S.get(s.k); if (p && !(typeof p.f === 'string') && !p.f?.[s.d]) v.push({ ...s, nome: p.t, n: p.n }) }
   st.soneca = st.soneca.filter(s => s.t > ag)
   if (v.length) { for (const a of v) { st.foi[a.id] = ag; solta(a, ag - a.t > 3 * 6e4) } for (const k in st.foi) if (ag - st.foi[k] > 9 * 864e5) delete st.foi[k]; guarda() }
   bandeja()

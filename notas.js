@@ -13,7 +13,7 @@ export function montar(raiz) {
   fx = h('button.bt-ico', { 'aria-label': 'Fixar no topo', onclick: () => S.muda(atual, {}, n => { n.p = n.p ? 0 : 1 }) }, ic('alfinete')); inf = h('span.meta')
   g = h('div.g-notas', {}, h('div.notas-col', { style: { display: 'grid', gap: '10px' } }, busca, vz, ul), h('section.cartao.folha', { 'aria-label': 'Nota' }, h('header', {}, h('button.bt-ico.so-cel', { 'aria-label': 'Voltar para a lista', onclick: () => abre(null) }, ic('esq')), inf, fx, h('button.bt-ico', { 'aria-label': 'Apagar nota', onclick() { const k = atual, d = S.lote(() => S.del(k)); atual = null; g.classList.remove('aberta'); aviso('Nota apagada', d) } }, ic('lixo'))), t, c))
   raiz.append(h('div.cab', {}, h('h1', {}, 'Notas'), h('button.bt.forte', { onclick: nova }, ic('mais'), 'Nova nota')), g)
-  addEventListener('pagehide', grava)
+  addEventListener('pagehide', grava); addEventListener('m1-fechando', grava)
 }
 export function up() {
   const l = lista(); if (atual && !S.get(atual)) atual = null

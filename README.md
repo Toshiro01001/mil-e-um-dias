@@ -25,15 +25,18 @@ Meu painel pessoal, num lugar só: agenda, hábitos, treino, metas do ano, mapas
 
 ## Onde ficam os dados
 
-Só no navegador de quem usa. Não existe servidor, conta nem senha, e nada do que a pessoa escreve vem para este repositório.
+Só no navegador de quem usa. Não existe servidor nem conta, e nada do que a pessoa escreve vem para este repositório.
 
 - O computador e o celular não se juntam sozinhos. Para levar de um para o outro: tela **Eu**, **Baixar uma cópia**, e no outro aparelho **Carregar uma cópia**.
+- **Senha (opcional):** na tela **Eu**, em **Criar uma senha**. Com ela, os dados ficam criptografados e o painel pede a senha ao abrir. A cópia baixada também sai trancada.
+- Se esquecer a senha, não existe como recuperar.
 - Limpar os dados do navegador apaga o painel. Baixe uma cópia de vez em quando.
 
 ## Para quem programa
 
 - HTML, CSS e JavaScript puros, em módulos. Não precisa compilar nada.
-- `base.js` guarda os dados, `agenda.js` e `lembretes.js` cuidam do calendário e dos avisos, `treino.js` e `treino-dados.js` cuidam do treino e das receitas.
+- `base.js` guarda os dados, `agenda.js` e `lembretes.js` cuidam do calendário e dos avisos, `conferir.js` confere cada item de uma cópia antes de aceitar, `cripto.js` e `cofre.js` cuidam da senha, `treino.js` e `treino-dados.js` cuidam do treino e das receitas.
+- Criptografia do próprio navegador (Web Crypto): PBKDF2 com SHA-256 e 600 mil voltas, AES-GCM de 256 bits. A senha não é guardada em lugar nenhum.
 - A página tem política de segurança de conteúdo (CSP) e só carrega arquivos do próprio site.
 - Para testar no computador, sirva a pasta com qualquer servidor local, como `python3 -m http.server`.
 

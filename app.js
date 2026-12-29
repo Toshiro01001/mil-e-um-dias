@@ -9,6 +9,11 @@ import * as Mapas from './mapas.js'
 import * as Notas from './notas.js'
 import * as Eu from './eu.js'
 import { dados } from './exemplo.js'
+import { portao } from './cofre.js'
+import { trancado } from './base.js'
+/* com senha, nada do painel é montado antes de destrancar */
+if (trancado()) await portao()
+
 
 /* cada tela tem o seu lugar para a mesma luz: x, y do clarão, tamanho e altura do risco */
 const T = { hoje: [Hoje, 'Hoje', [-24, 20, 1, '64px']], semana: [Agenda, 'Agenda', [26, 10, .95, '64px']], treino: [Treino, 'Treino', [22, 32, 1.02, '64px']], ano: [Ano, 'Ano', [-16, 26, 1.05, '64px']], mapas: [Mapas, 'Mapas', [0, 50, 1.05, '50vh']], notas: [Notas, 'Notas', [30, 28, .9, '64px']], eu: [Eu, 'Eu', [-30, 34, 1, '64px']] }

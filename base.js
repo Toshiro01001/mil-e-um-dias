@@ -1,4 +1,6 @@
 /* Mil e Um Dias: ferramentas comuns, dados e o leitor de frases em português. */
+import { conferir } from './conferir.js'
+import { VOLTAS, eCofre, novoSal, derivar, cifrar, decifrar } from './cripto.js'
 export const $ = (s, r = document) => r.querySelector(s)
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 export const lim = (v, a, b) => Math.max(a, Math.min(b, v))
@@ -31,7 +33,7 @@ export function svg(tag, attrs, ...filhos) {
 const TRACOS = {
   sino: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2.2 2.2 0 0 0 4 0', busca: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13M15.5 15.5 20 20', figura: 'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17M8.5 14c1.8 2.6 5.2 2.6 7 0M9 9.5v.2M15 9.5v.2', pc: 'M4 5h16v11H4zM9 20h6M12 16v4',
   f_coracao: 'M12 20C5 15 3.5 11.5 3.5 9A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 20.5 9c0 2.5-1.5 6-8.5 11', f_estrela: 'M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.8l6-.8z', f_bolo: 'M4 20h16v-7.5H4zM4 16c2.7 1.7 5.3-1.7 8 0s5.3-1.7 8 0M12 12.5V8M12 5.5v-1', f_aviao: 'M3.5 13 21 4l-5 16-4-6.5zM12 13.5 21 4', f_treino: 'M3 12h2M19 12h2M6 8v8M9 6v12M15 6v12M18 8v8M9 12h6', f_livro: 'M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5M12 6.5V20', f_remedio: 'M8 20a4.2 4.2 0 0 1-3-7L13 5a4.2 4.2 0 0 1 6 6l-8 8a4.2 4.2 0 0 1-3 1M9 9l6 6', f_dinheiro: 'M3.5 7h17v10h-17zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6.5 12v.1M17.5 12v.1', f_casa: 'M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10M10 20v-5.5h4V20', f_carro: 'M4 16v-3.5l2-5.5h12l2 5.5V16zM4 12.5h16M7 16v2.5M17 16v2.5', f_musica: 'M9 17.5V6l10-2v11.5M6.5 15a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M16.5 13a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5', f_dado: 'M12 2.5 20 7.2v9.6l-8 4.7-8-4.7V7.2zM12 7l5 8.5H7zM12 7V2.5M17 15.5l3 1.3M7 15.5l-3 1.3',
-  treino: 'M3 12h2M19 12h2M6 8v8M9 6v12M15 6v12M18 8v8M9 12h6', gota: 'M12 3.5c4 4.6 6 7.7 6 10.5a6 6 0 0 1-12 0c0-2.8 2-5.9 6-10.5', lua: 'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10', livro: 'M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5M12 6.5V20', chama: 'M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.5 1 2.3 2 2.5C10 9 10.5 5.5 12 3', pulso: 'M3 12h4l2.5-6 4.5 12 2.5-6H21', relogio: 'M12 4a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17M12 8.5v4l2.5 2M9.5 2h5',
+  cadeado: 'M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 14.5v2', treino: 'M3 12h2M19 12h2M6 8v8M9 6v12M15 6v12M18 8v8M9 12h6', gota: 'M12 3.5c4 4.6 6 7.7 6 10.5a6 6 0 0 1-12 0c0-2.8 2-5.9 6-10.5', lua: 'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10', livro: 'M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5M12 6.5V20', chama: 'M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.5 1 2.3 2 2.5C10 9 10.5 5.5 12 3', pulso: 'M3 12h4l2.5-6 4.5 12 2.5-6H21', relogio: 'M12 4a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17M12 8.5v4l2.5 2M9.5 2h5',
   hoje: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8',
   semana: 'M4 6h16v14H4zM4 10.5h16M8.5 3v4M15.5 3v4M12 10.5V20',
   ano: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 11.9v.2',
@@ -92,21 +94,58 @@ export const S = {
   exemplo(dados) { mapa.clear(); for (const [k, v] of Object.entries(dados)) mapa.set(k, v); avisar() },
   comecar(cfg) { mapa.clear(); sujos.clear(); S.modo = 'real'; recomecou = true; S.set('cfg', cfg) },
   tudo: () => Object.fromEntries([...mapa].filter(([, v]) => !v._x)),
-  importar(o) { return S.lote(() => { for (const [k, v] of Object.entries(o)) if (/^(cfg|roda|treino|(med|dia|ev|tar|seq|meta|nota|mapa)-[\w-]+)$/.test(k) && v && typeof v === 'object' && !Array.isArray(v)) S.set(k, v) }) },
+  importar(o) { let fora = 0; const d = S.lote(() => { for (const [k, x] of Object.entries(o)) { const v = conferir(k, x); if (v) S.set(k, v); else fora++ } }); d.fora = fora; return d },
+  /* ---- senha ---- */
+  get temSenha() { return !!chave },
+  async trancar(senha) {
+    if (senha) { const sal = novoSal(), k = await derivar(senha, sal, VOLTAS); chave = k; selo = { sal, it: VOLTAS }; try { sessionStorage.removeItem('m1001-cab') } catch {} } else chave = selo = null
+    trocou = mexeu = true; await guardarJa(); avisar()
+  },
+  async destrancar(senha) { try { const o = lerLS(), k = await derivar(senha, o.sal, o.it), t = await decifrar(k, o); chave = k; selo = { sal: o.sal, it: o.it }; carregar(JSON.parse(t)); return true } catch { return false } },
+  async confere(senha) { try { const o = lerLS(); await decifrar(await derivar(senha, o.sal, o.it), o); return true } catch { return false } },
+  async sair() { dispatchEvent(new Event('m1-fechando')); if (mexeu) await guardarJa(); while (selando) await new Promise(r => setTimeout(r, 20)); morto = true; location.reload() },
+  esquecer() { morto = true; for (const k of ['m1001', 'm1001-avisos', 'm1001-foco']) localStorage.removeItem(k); try { sessionStorage.removeItem('m1001-cab') } catch {} location.reload() },
+  async copia() { const dados = S.tudo(); return JSON.stringify({ app: 'mil-e-um-dias', ...(chave ? { cofre: await cifrar(chave, selo.sal, selo.it, JSON.stringify(dados)) } : { dados }) }, null, 1) },
+  async lerCopia(o, senha) { if (!eCofre(o)) return null; try { return JSON.parse(await decifrar(await derivar(senha, o.sal, o.it), o)) } catch { return null } },
   apagarTudo() { for (const k of [...mapa.keys()]) if (k !== 'cfg') S.del(k) },
 }
 let marcado = false, recomecou = false
 function avisar() { if (marcado) return; marcado = true; requestAnimationFrame(() => { marcado = false; for (const f of ouvintes) f() }) }
-function guardar() { clearTimeout(tSalva); tSalva = setTimeout(guardarJa, 200) }
-function guardarJa() { if (S.modo !== 'real') return; try { localStorage.setItem(LS, JSON.stringify({ m: [...mapa], s: [...sujos], b: [...base].filter(([k]) => sujos.has(k)) })) } catch {} }
+/* chave: só na memória, some ao fechar. ultimo: como cada item estava na última gravação, para juntar duas janelas abertas */
+let chave = null, selo = null, mexeu = false, trocou = false, selando = false, morto = false, cheio = false
+const ultimo = new Map()
+const lerLS = () => { try { return JSON.parse(localStorage.getItem(LS) || 'null') } catch { return null } }
+const deNovo = () => { morto = true; location.reload() }
+function guardar() { mexeu = true; clearTimeout(tSalva); tSalva = setTimeout(guardarJa, chave ? 60 : 200) }
+function escreve(o, foto) { try { localStorage.setItem(LS, JSON.stringify(o)); ultimo.clear(); for (const [k, v] of foto) ultimo.set(k, v); cheio = false } catch { mexeu = true; if (!cheio) { cheio = true; aviso('Não consegui salvar: o espaço do navegador acabou. Baixe uma cópia na tela Eu.') } } }
+async function guardarJa() {
+  if (S.modo !== 'real' || morto || !mexeu || selando) return
+  /* outra janela criou, trocou ou tirou a senha: esta não grava por cima, abre de novo */
+  const at = lerLS(); if (at && !trocou && (eCofre(at) ? at.sal : null) !== (selo?.sal ?? null)) return deNovo()
+  mexeu = false; const foto = [...mapa], o = { m: foto, s: [], b: [] }
+  if (!chave) { trocou = false; return escreve(o, foto) }
+  selando = true; const s = selo
+  try { const c = await cifrar(chave, s.sal, s.it, JSON.stringify(o)); if (!morto && s === selo) { trocou = false; escreve(c, foto) } else mexeu = true } catch { mexeu = true } finally { selando = false }
+  if (mexeu && !cheio && !morto) return guardarJa()
+}
+function carregar(o) { S.modo = 'real'; mapa.clear(); for (const [k, x] of o.m) { const v = x?._x ? x : conferir(k, x); if (v) mapa.set(k, v) } for (const [k, v] of mapa) ultimo.set(k, v) }
+/* duas janelas abertas ao mesmo tempo: a mudança de uma aparece na outra */
+addEventListener('storage', async e => {
+  if (morto || e.key !== LS && e.key !== null) return; let o = lerLS()
+  if (!o || S.modo !== 'real' || (eCofre(o) ? o.sal : null) !== (selo?.sal ?? null)) return deNovo()
+  if (chave) try { o = JSON.parse(await decifrar(chave, o)) } catch { return deNovo() }
+  for (const [k, x] of o.m || []) { const v = x?._x ? x : conferir(k, x); if (!v) continue; mapa.set(k, juntar(ultimo.get(k), mapa.get(k), v)); ultimo.set(k, v) } avisar()
+})
+addEventListener('beforeunload', e => { dispatchEvent(new Event('m1-fechando')); if (morto || !chave || !mexeu && !selando) return; guardarJa(); e.preventDefault() })
 addEventListener('pagehide', guardarJa)
 document.addEventListener('visibilitychange', () => { if (document.hidden) { guardarJa(); gravar() } })
 function estado(e) { if (S.estado !== e) { S.estado = e; avisar() } }
 
+export const trancado = () => eCofre(lerLS())
 export function abrirLocal() {
   try {
-    const o = JSON.parse(localStorage.getItem(LS) || 'null')
-    if (o?.m?.some(([k]) => k === 'cfg')) { S.modo = 'real'; for (const [k, v] of o.m) mapa.set(k, v); for (const k of o.s) sujos.add(k); for (const [k, v] of o.b || []) base.set(k, v); return true }
+    if (S.modo === 'real') return true
+    const o = lerLS(); if (o?.m?.some(([k]) => k === 'cfg')) { carregar(o); return true }
   } catch {}
   return false
 }
