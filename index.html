@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-luz="verde">
+<head>
+<meta charset="utf-8">
+<title>Mil e Um Dias</title>
+<meta name="description" content="Painel pessoal: agenda, hábitos, treino, metas do ano, mapas mentais e notas, com avisos no computador.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D12">
+<link rel="icon" href="img/fio.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><div class="clarao"></div><div class="risco"></div><div class="grao"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#hoje" aria-label="Mil e Um Dias, ir para hoje"><img src="img/fio.svg" width="34" height="34" alt=""><b>Mil e Um <em>Dias</em></b></a>
+  <span class="salvo" id="salvo" role="status"></span>
+  <button class="relogio" id="relogio" aria-label="Trocar a luz"><span id="hora"></span><span id="data"></span><i class="ponto-luz"></i></button>
+</header>
+
+<main id="telas">
+  <section class="tela" id="v-hoje" aria-label="Hoje"></section>
+  <section class="tela" id="v-semana" aria-label="Semana" hidden></section>
+  <section class="tela" id="v-treino" aria-label="Treino" hidden></section>
+  <section class="tela" id="v-ano" aria-label="Ano" hidden></section>
+  <section class="tela tela-mapas" id="v-mapas" aria-label="Mapas" hidden></section>
+  <section class="tela" id="v-notas" aria-label="Notas" hidden></section>
+  <section class="tela" id="v-eu" aria-label="Eu" hidden></section>
+</main>
+
+<footer class="pe">
+  <p class="assina">
+    <a class="assina-link" href="https://mileumalinhas.com.br" rel="noopener">
+      <img class="assina-cromo" src="img/cromo-m1l.webp" width="1000" height="431" alt="Feito pela M1L!, Mil e Uma Linhas!" loading="lazy" decoding="async">
+      <span class="assina-rtj"><span class="rtj-vivo"><img src="img/rtj.svg" width="315" height="192" alt="RTJ" loading="lazy"></span></span>
+    </a>
+  </p>
+</footer>
+
+<div class="faixa" id="faixa" hidden></div>
+<nav class="dock" id="dock" aria-label="Telas"></nav>
+<div class="descanso" id="descanso" role="timer" hidden></div>
+<div class="alertas" id="alertas"></div>
+<button class="mais-f" id="mais" type="button" aria-label="Anotar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="navegador.js"></script>
+<script type="module" src="app.js"></script>
+<script src="assinatura.js" defer></script>
+</body>
+</html>
